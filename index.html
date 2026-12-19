@@ -4,90 +4,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FAILUREVERSE | Find. Share. Solve.</title>
+<title>FAILUREVERSE | Software Community</title>
 <style>
+:root{
+--bg:#080d19;--panel:#111a2b;--line:#25334a;
+--text:#f2f5fc;--muted:#9baac1;--accent:#52e0c1;
+--blue:#719aff
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f4f6ff}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #27304a}
-.logo{font-size:23px;font-weight:800;color:#70e1d0;letter-spacing:1px}
-.hero{padding:65px 7%;text-align:center}
-h1{font-size:clamp(34px,7vw,58px);margin:10px 0}
-.hero p{color:#aeb8d0;font-size:17px}
-.search{display:flex;max-width:650px;margin:30px auto;gap:8px}
-input{padding:15px;border:1px solid #34415f;border-radius:9px;background:#151e34;color:white;min-width:0;flex:1}
-button{padding:14px 19px;background:#70e1d0;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
-main{padding:10px 7% 60px;max-width:1100px;margin:auto}
-h2{margin-top:30px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#151e34;border:1px solid #293652;border-radius:13px;padding:20px}
-.card p{color:#b4bfd6;line-height:1.5}
-.tag{color:#70e1d0;font-size:13px}
-a{color:#70e1d0}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px;justify-content:center}
-.actions a{padding:12px;border:1px solid #70e1d0;border-radius:8px;text-decoration:none}
-footer{text-align:center;padding:25px;color:#8995b0;border-top:1px solid #27304a}
-@media(max-width:500px){.search{flex-direction:column}.search button{width:100%}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080d19;z-index:2}
+.logo{font-size:21px;font-weight:900;color:var(--accent);letter-spacing:1px}
+nav{display:flex;gap:22px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--accent)}
+button{border:0;border-radius:8px;padding:12px 17px;background:var(--accent);color:#07151a;font-weight:bold;cursor:pointer}
+button.secondary{background:#202d43;color:white;border:1px solid #34445f}
+.hero{padding:65px 7% 45px;text-align:center;background:radial-gradient(ellipse at top,#172c42,transparent 70%)}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(35px,6vw,57px);margin:15px 0;line-height:1.12}
+.hero p{color:var(--muted);max-width:610px;margin:0 auto;line-height:1.7}
+.search{display:flex;max-width:650px;margin:27px auto 15px;gap:9px}
+input,textarea,select{background:#0b1424;border:1px solid #33435e;color:white;padding:14px;border-radius:8px;width:100%;font:inherit}
+.search input{flex:1}
+.container{max-width:1100px;margin:auto;padding:25px 6% 65px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 40px}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:19px}
+.stat strong{display:block;color:var(--accent);font-size:23px;margin-bottom:5px}
+.stat span,.muted{color:var(--muted);font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h2{font-size:23px}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.card{margin-bottom:13px}
+.card h3{margin:10px 0}
+.card p{color:var(--muted);line-height:1.55;font-size:14px}
+.tag{display:inline-block;background:#183a3b;color:var(--accent);padding:5px 9px;border-radius:5px;font-size:11px}
+.tag.blue{background:#1a2d50;color:#9abaff}
+.meta{font-size:12px;color:var(--muted);margin-top:13px}
+.score{color:var(--accent);font-weight:bold}
+.review{border-bottom:1px solid var(--line);padding:12px 0}
+.review:last-child{border:0}
+.formbox{background:var(--panel);padding:22px;border:1px solid var(--line);border-radius:13px;margin-top:35px}
+.formbox input,.formbox textarea{margin:8px 0}
+textarea{min-height:100px;resize:vertical}
+footer{border-top:1px solid var(--line);padding:25px 6%;color:var(--muted);text-align:center;font-size:13px}
+a{color:var(--accent)}
+.notice{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:700px){
+nav{display:none}.layout{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr}
+.search{flex-direction:column}
+.hero{padding-top:45px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">FAILUREVERSE</div>
-<div>Community-powered solutions</div>
+<nav>
+<a href="#explore">Explore</a>
+<a href="#reviews">Reviews</a>
+<a href="#community">Community</a>
+<a href="#report">Report a problem</a>
+</nav>
+<button onclick="document.getElementById('report').scrollIntoView()">Join community</button>
 </header>
 
 <section class="hero">
-<div class="tag">THE SOFTWARE PROBLEM-SOLVING COMMUNITY</div>
-<h1>Every problem deserves a solution.</h1>
-<p>Discover software problems. Share your experience. Find solutions tested by people.</p>
-
+<div class="eyebrow">THE COMMUNITY-POWERED SOFTWARE HUB</div>
+<h1>Software problems.<br><span style="color:#52e0c1">Real solutions.</span></h1>
+<p>Discover problems with mobile apps, learn from real user experiences and find solutions supported by evidence.</p>
 <div class="search">
-<input id="search" placeholder="Search an app or software problem...">
-<button onclick="searchProblems()">Search</button>
+<input id="search" placeholder="Search apps, problems or solutions...">
+<button onclick="searchItems()">Search</button>
+</div>
+<div class="muted">Explore problems · Share experiences · Help others</div>
+</section>
+
+<main class="container">
+<div class="stats">
+<div class="stat"><strong>Community</strong><span>Powered by real experiences</span></div>
+<div class="stat"><strong>Evidence</strong><span>Solutions backed by testing</span></div>
+<div class="stat"><strong>Trust</strong><span>Transparent contributions</span></div>
 </div>
 
-<div class="actions">
-<a href="#problems">Explore problems</a>
-<a href="#about">About us</a>
+<section id="explore">
+<div class="section-head">
+<h2>Trending problems</h2>
+<span class="muted">Explore mobile apps</span>
+</div>
+<div class="layout">
+<div id="problemList">
+<div class="card item">
+<span class="tag">PERFORMANCE</span>
+<h3>Apps unexpectedly crashing</h3>
+<p>Users experience repeated app closures. Explore possible causes and troubleshooting experiences.</p>
+<div class="meta">Android · Troubleshooting · Demo example</div>
+</div>
+<div class="card item">
+<span class="tag blue">LOGIN & ACCOUNT</span>
+<h3>Unable to sign in</h3>
+<p>Login errors, verification problems and account access difficulties.</p>
+<div class="meta">Mobile apps · Account access · Demo example</div>
+</div>
+<div class="card item">
+<span class="tag">UPDATES</span>
+<h3>App not working after update</h3>
+<p>Investigate compatibility issues and changes following an application update.</p>
+<div class="meta">Android · Updates · Demo example</div>
+</div>
+</div>
+
+<aside>
+<div class="card">
+<h3>Solution verification</h3>
+<p><span class="score">● Suggested</span><br>Someone has proposed a possible fix.</p>
+<p><span class="score">● Tested</span><br>A user has reported testing the fix.</p>
+<p><span class="score">● Independently confirmed</span><br>Multiple independent users have supplied supporting evidence.</p>
+<div class="notice">These are verification standards, not live verified records.</div>
+</div>
+<div class="card">
+<h3>Community guidelines</h3>
+<p>Be respectful. Share genuine experiences. Include evidence when possible. Never post passwords or private account details.</p>
+</div>
+</aside>
 </div>
 </section>
 
-<main>
-<h2>Explore mobile app problems</h2>
-<div class="cards" id="problems">
+<section id="reviews">
+<h2>Customer experiences</h2>
 <div class="card">
-<div class="tag">ANDROID APP · PERFORMANCE</div>
-<h3>App keeps crashing</h3>
-<p>Looking for possible reasons and solutions when an app repeatedly closes.</p>
+<div class="review"><strong>App performance</strong><p>Share whether an app works reliably on your device and what problems you encountered.</p></div>
+<div class="review"><strong>Customer support</strong><p>Describe your experience getting help from the software provider.</p></div>
+<div class="review"><strong>Overall experience</strong><p>Tell other users what works well and what needs improvement.</p></div>
+<div class="notice">Sample review topics. No real customer reviews have been collected yet.</div>
 </div>
-<div class="card">
-<div class="tag">MOBILE APP · LOGIN</div>
-<h3>Unable to log in</h3>
-<p>Explore common login issues, user experiences and troubleshooting ideas.</p>
-</div>
-<div class="card">
-<div class="tag">MOBILE APP · UPDATES</div>
-<h3>Problems after an update</h3>
-<p>Find out what changed and whether other users have experienced the same issue.</p>
-</div>
-</div>
+</section>
 
-<section id="about">
-<h2>What is FAILUREVERSE?</h2>
-<p>FAILUREVERSE is a community-driven platform where people can report software problems, share experiences, discuss possible fixes and identify solutions supported by real-world testing.</p>
-<p>Our goal: make software problems easier to understand and solve.</p>
+<section id="community">
+<h2>Community discussions</h2>
+<div class="card">
+<h3>Help someone solve a software problem</h3>
+<p>Share useful troubleshooting knowledge, ask questions and discuss possible solutions.</p>
+<button onclick="document.getElementById('report').scrollIntoView()">Contribute to community</button>
+</div>
+</section>
+
+<section id="report" class="formbox">
+<h2>Report a software problem</h2>
+<p class="muted">Tell the community what went wrong.</p>
+<form onsubmit="submitDemo(event)">
+<input id="appName" placeholder="Application name" required>
+<input id="issue" placeholder="Short problem title" required>
+<textarea id="description" placeholder="Describe what happened and what you have tried..." required></textarea>
+<button type="submit">Submit demo report</button>
+<div class="notice" id="result">This prototype does not yet save reports to a shared database.</div>
+</form>
 </section>
 </main>
 
-<footer>FAILUREVERSE © 2026 · Find. Share. Solve.</footer>
+<footer>
+<strong>FAILUREVERSE</strong><br>
+Find. Share. Solve.<br>
+© 2026 FAILUREVERSE · Built around community trust.
+</footer>
 
 <script>
-function searchProblems(){
-const q=document.getElementById('search').value.trim();
-if(!q){alert('Please enter an app or problem to search.');return;}
-const cards=[...document.querySelectorAll('.card')];
-const matches=cards.filter(card=>card.innerText.toLowerCase().includes(q.toLowerCase()));
-cards.forEach(card=>card.style.display=matches.includes(card)?'block':'none');
-if(matches.length===0)alert('No matching demo problems found. More community reports will be added in future versions.');
+function searchItems(){
+const q=document.getElementById('search').value.toLowerCase().trim();
+const items=document.querySelectorAll('.item');
+let count=0;
+items.forEach(item=>{
+const match=item.innerText.toLowerCase().includes(q);
+item.style.display=(!q||match)?'block':'none';
+if(!q||match)count++;
+});
+if(!count)alert('No matching demo problems found.');
+document.getElementById('explore').scrollIntoView();
+}
+function submitDemo(e){
+e.preventDefault();
+document.getElementById('result').innerText=
+'Demo form received in this browser only. Database connection is our next development stage.';
+document.getElementById('appName').value='';
+document.getElementById('issue').value='';
+document.getElementById('description').value='';
 }
 </script>
 </body>
