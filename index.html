@@ -1,1 +1,94 @@
-h
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAILUREVERSE | Find. Share. Solve.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#f4f6ff}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #27304a}
+.logo{font-size:23px;font-weight:800;color:#70e1d0;letter-spacing:1px}
+.hero{padding:65px 7%;text-align:center}
+h1{font-size:clamp(34px,7vw,58px);margin:10px 0}
+.hero p{color:#aeb8d0;font-size:17px}
+.search{display:flex;max-width:650px;margin:30px auto;gap:8px}
+input{padding:15px;border:1px solid #34415f;border-radius:9px;background:#151e34;color:white;min-width:0;flex:1}
+button{padding:14px 19px;background:#70e1d0;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+main{padding:10px 7% 60px;max-width:1100px;margin:auto}
+h2{margin-top:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#151e34;border:1px solid #293652;border-radius:13px;padding:20px}
+.card p{color:#b4bfd6;line-height:1.5}
+.tag{color:#70e1d0;font-size:13px}
+a{color:#70e1d0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px;justify-content:center}
+.actions a{padding:12px;border:1px solid #70e1d0;border-radius:8px;text-decoration:none}
+footer{text-align:center;padding:25px;color:#8995b0;border-top:1px solid #27304a}
+@media(max-width:500px){.search{flex-direction:column}.search button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FAILUREVERSE</div>
+<div>Community-powered solutions</div>
+</header>
+
+<section class="hero">
+<div class="tag">THE SOFTWARE PROBLEM-SOLVING COMMUNITY</div>
+<h1>Every problem deserves a solution.</h1>
+<p>Discover software problems. Share your experience. Find solutions tested by people.</p>
+
+<div class="search">
+<input id="search" placeholder="Search an app or software problem...">
+<button onclick="searchProblems()">Search</button>
+</div>
+
+<div class="actions">
+<a href="#problems">Explore problems</a>
+<a href="#about">About us</a>
+</div>
+</section>
+
+<main>
+<h2>Explore mobile app problems</h2>
+<div class="cards" id="problems">
+<div class="card">
+<div class="tag">ANDROID APP · PERFORMANCE</div>
+<h3>App keeps crashing</h3>
+<p>Looking for possible reasons and solutions when an app repeatedly closes.</p>
+</div>
+<div class="card">
+<div class="tag">MOBILE APP · LOGIN</div>
+<h3>Unable to log in</h3>
+<p>Explore common login issues, user experiences and troubleshooting ideas.</p>
+</div>
+<div class="card">
+<div class="tag">MOBILE APP · UPDATES</div>
+<h3>Problems after an update</h3>
+<p>Find out what changed and whether other users have experienced the same issue.</p>
+</div>
+</div>
+
+<section id="about">
+<h2>What is FAILUREVERSE?</h2>
+<p>FAILUREVERSE is a community-driven platform where people can report software problems, share experiences, discuss possible fixes and identify solutions supported by real-world testing.</p>
+<p>Our goal: make software problems easier to understand and solve.</p>
+</section>
+</main>
+
+<footer>FAILUREVERSE © 2026 · Find. Share. Solve.</footer>
+
+<script>
+function searchProblems(){
+const q=document.getElementById('search').value.trim();
+if(!q){alert('Please enter an app or problem to search.');return;}
+const cards=[...document.querySelectorAll('.card')];
+const matches=cards.filter(card=>card.innerText.toLowerCase().includes(q.toLowerCase()));
+cards.forEach(card=>card.style.display=matches.includes(card)?'block':'none');
+if(matches.length===0)alert('No matching demo problems found. More community reports will be added in future versions.');
+}
+</script>
+</body>
+</html>
